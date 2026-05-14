@@ -2,14 +2,10 @@
 #include <WiFi.h>
 #include <SPI.h>
 #include <ADS1256.h>
+#include "config.h"
 
 #define BATCH_SIZE 32
 #define CHANNELS 8
-
-const char *ssid = "capstone_test";
-const char *password = "kim09309";
-const char *serverIP = "192.168.137.1";
-const uint16_t serverPort = 5000;
 
 const int DRDY_PIN = 3;
 const int RST_PIN = 2;
@@ -26,7 +22,7 @@ void setup()
 
     // Serial.begin(921600);
 
-    WiFi.begin(ssid, password);
+    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
     while (WiFi.status() != WL_CONNECTED)
     {
         delay(500);
@@ -49,7 +45,7 @@ void loop()
 {
     if (!client.connected())
     {
-        client.connect(serverIP, serverPort);
+        client.connect(SERVER_IP, SERVER_PORT);
         return;
     }
 
